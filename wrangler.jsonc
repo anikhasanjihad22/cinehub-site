@@ -1,0 +1,15 @@
+{
+  "name": "cinehub-site",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "REVIEWS",
+      "id": "79a47ad7332545f6be2f8a329b6c75d1"
+    }
+  ]
+}
