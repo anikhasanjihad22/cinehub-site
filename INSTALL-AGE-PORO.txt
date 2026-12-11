@@ -1,0 +1,9 @@
+CineHub Worker version - ready
+
+KV namespace ID wrangler.jsonc e bosano ache.
+Dashboard theke KV binding add korte hobe na.
+
+1. Codespace e zip upload koro.
+2. Ager file delete kore unzip koro.
+3. git add -A && git commit && git push koro.
+4. Cloudflare deploy hole site e review test koro, /dl/android check koro.
