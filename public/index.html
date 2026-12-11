@@ -82,7 +82,7 @@ h2::before{content:"";width:5px;height:1.1em;background:linear-gradient(var(--re
 .stage .fr:not(.on){opacity:0;pointer-events:none}
 .stage.row{display:flex;gap:18px;justify-content:center;align-items:flex-start;flex-wrap:wrap}.stage.row .fr{width:auto}
 .brow{border:1px solid #2c2c36;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px #000a;background:#000}
-.brow::before{content:"";display:block;height:22px;background:#1b1b22 radial-gradient(circle at 12px 11px,#ff5f57 4px,transparent 5px),radial-gradient(circle at 28px 11px,#febc2e 4px,transparent 5px),radial-gradient(circle at 44px 11px,#28c840 4px,transparent 5px)}
+.brow::before{content:"";display:block;height:22px;background:radial-gradient(circle at 12px 11px,#ff5f57 4px,transparent 5px),radial-gradient(circle at 28px 11px,#febc2e 4px,transparent 5px),radial-gradient(circle at 44px 11px,#28c840 4px,transparent 5px),#1b1b22}
 .brow img{width:100%}
 .pf{width:min(210px,38vw);aspect-ratio:9/19;border:6px solid #1c1c24;border-radius:30px;overflow:hidden;background:#000;box-shadow:0 30px 60px #000a}
 .pf img{width:100%;height:100%;object-fit:cover;object-position:top}
@@ -125,10 +125,58 @@ footer{text-align:center;color:var(--mu);padding:40px 20px 90px;font-size:14px;b
 @media(max-width:480px){.laptop{display:none}.phone{flex:0 0 56%}.logo{letter-spacing:.18em;font-size:16px}.feat{grid-template-columns:minmax(0,1fr)}.btn{width:100%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 body.pr.noprint{}@media print{body.pr{display:none}}
-</style></head><body>
+
+/* premium svg icons */
+.feat i{font-size:0;width:50px;height:50px;border-radius:15px;background:linear-gradient(145deg,#e5091426,#5b2bff1f);box-shadow:inset 0 1px 0 #ffffff1f,0 8px 24px #e509141a;transition:.3s}
+.feat>div:hover i{box-shadow:inset 0 1px 0 #ffffff2e,0 10px 30px #e5091444;transform:scale(1.06) rotate(-3deg)}
+svg.gi{width:26px;height:26px;fill:none;stroke:url(#ig);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.warn{display:flex;gap:10px;align-items:flex-start}.warn svg{width:20px;height:20px;margin-top:2px;color:#ffb020}
+.ghost svg.i,.btn svg.i{width:1.2em;height:1.2em}
+.stars{display:inline-flex;gap:2px;letter-spacing:0}.stars i{display:inline-flex;font-style:normal}
+.stars svg,.pick svg{width:18px;height:18px;fill:none;stroke:#ffb400;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.stars i.f svg{fill:#ffb400;filter:drop-shadow(0 0 5px #ffb40055)}
+.big+.stars svg{width:22px;height:22px}
+.pick{display:flex;gap:4px}.pick button{padding:2px;line-height:0}
+.pick svg{width:32px;height:32px;stroke:#5a5a66;transition:.15s}
+.pick button.on svg,.pick button:hover svg{fill:#ffb400;stroke:#ffb400;filter:drop-shadow(0 0 8px #ffb40066)}
+.bub button{display:grid;place-items:center;padding:0}.bub button svg{width:12px;height:12px;fill:none;stroke:#333;stroke-width:2.4;stroke-linecap:round}
+/* faq */
+.faq{display:grid;gap:10px;max-width:860px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;transition:.25s}
+.faq details:hover{border-color:#ffffff30}
+.faq details[open]{border-color:#e5091488;background:linear-gradient(160deg,#181820,#0f0f15);box-shadow:0 14px 36px #e5091418}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;font-weight:600;font-size:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq .chev{width:22px;height:22px;flex:0 0 22px;fill:none;stroke:url(#ig);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.faq details[open] .chev{transform:rotate(180deg)}
+.faq details p{color:var(--mu);padding:0 20px 18px;animation:up .35s}
+
+/* screenshot slideshow */
+.show{position:relative;isolation:isolate}
+.glow{position:absolute;inset:8% 10%;z-index:-1;background:radial-gradient(circle,#e509145c,#5b2bff22 55%,transparent 72%);filter:blur(46px);animation:gl 6s ease-in-out infinite alternate}
+@keyframes gl{to{transform:scale(1.18);opacity:.6}}
+.stage .fr{display:grid;place-items:center;transition:opacity .9s cubic-bezier(.4,0,.2,1),transform 1.1s cubic-bezier(.2,.8,.2,1),filter .9s}
+.stage .fr:not(.on){opacity:0;transform:translateY(20px) scale(.93);filter:blur(8px);pointer-events:none}
+.stage .fr.on img{animation:kb 5.5s ease-out both}
+@keyframes kb{from{transform:scale(1.06)}to{transform:scale(1)}}
+.show .pf{width:min(236px,54vw);border-radius:34px;border-width:7px;box-shadow:0 36px 70px #000b,0 0 0 1px #ffffff1a;animation:fl 6s ease-in-out infinite}
+.show .brow{width:100%}
+.cap{text-align:center;margin-top:16px;color:var(--mu);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;transition:opacity .26s,transform .26s}
+.cap.sw{opacity:0;transform:translateY(5px)}
+.dots{align-items:center}
+.dots .dt{width:8px;height:8px;border-radius:9px;border:0;padding:0;background:#fff3;position:relative;overflow:hidden;cursor:pointer;transition:width .45s cubic-bezier(.2,.8,.2,1),background .3s}
+.dots .dt:hover{background:#fff6}
+.dots .dt.on{width:36px}
+.dots .dt.on::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--red),var(--r2));transform-origin:left;animation:fillbar 4.2s linear forwards}
+.show.hold .dt.on::after{animation-play-state:paused}
+@keyframes fillbar{from{transform:scaleX(0)}}
+.hv img{will-change:opacity,transform,filter}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is CineHub really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every app and every feature is free to use. There is no subscription and no payment."}}, {"@type": "Question", "name": "Which devices are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Android phones, Android TV, Windows, Linux, macOS and the website, plus the Mini App inside Telegram. The page detects your device and recommends the best option."}}, {"@type": "Question", "name": "Is there an iPhone or iPad app?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. On iPhone and iPad, open the website in your browser. Some servers may not work in the website version."}}, {"@type": "Question", "name": "How do I install the Android app?", "acceptedAnswer": {"@type": "Answer", "text": "Tap Download on the Android tab, open the downloaded APK and install it. Your phone may ask you to allow installs from your browser or file manager the first time."}}, {"@type": "Question", "name": "Which file do I get for Linux?", "acceptedAnswer": {"@type": "Answer", "text": "The Linux download picks the latest AppImage, deb or rpm package published in the release, depending on what is available."}}, {"@type": "Question", "name": "A video will not play or is slow. What can I do?", "acceptedAnswer": {"@type": "Answer", "text": "Switch to another server from the player. If one server is slow or down, another one usually works. The app also has audio track, subtitle and speed options."}}, {"@type": "Question", "name": "Can I watch without installing anything?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the website, or open the CineHub Mini App inside Telegram. Both need no install."}}, {"@type": "Question", "name": "How do I update the app?", "acceptedAnswer": {"@type": "Answer", "text": "Come back to this page and download again. The download button always points to the latest release."}}, {"@type": "Question", "name": "I found a problem or need help. Where do I ask?", "acceptedAnswer": {"@type": "Answer", "text": "Tap the Telegram button at the bottom right to chat with the support team."}}]}</script>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="ig" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff4d2e"/><stop offset=".55" stop-color="#ff8a5b"/><stop offset="1" stop-color="#9b7bff"/></linearGradient></defs></svg>
 <div class="aurora"><i></i><i></i></div>
 <header class="nav" id="nav"><a class="logo" href="#top"><img src="data:image/png;base64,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" alt="CineHub logo"><span>CINE<b>HUB</b></span></a>
-<nav class="nv"><a class="ghost tg" data-tg href="https://t.me/CineHub22bot" target="_blank" rel="noopener">Telegram Mini App</a><a class="ghost" href="#get">All platforms</a></nav></header>
+<nav class="nv"><a class="ghost tg" data-tg href="https://t.me/CineHub22bot" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M21.5 3.2 2.8 10.4c-.9.4-.9 1.1-.2 1.3l4.8 1.5 1.9 5.9c.2.6.4.7.8.7.4 0 .6-.2.9-.5l2.3-2.2 4.6 3.4c.8.5 1.5.2 1.7-.8l3-14.3c.3-1.2-.4-1.8-1.1-1.5zM9 13.6l8.3-5.2c.4-.2.7-.1.4.2l-6.8 6.2-.3 3.1z"/></svg>Telegram Mini App</a><a class="ghost" href="#faq">FAQ</a><a class="ghost" href="#get">All platforms</a></nav></header>
 <main id="top">
 <section class="hero"><div class="hbg"></div><div class="hin">
  <div>
@@ -151,20 +199,20 @@ body.pr.noprint{}@media print{body.pr{display:none}}
 <section class="sec rv">
  <h2>Everything free. Nothing hidden.</h2><p class="sub">No subscription, no payment. Install and start watching.</p>
  <div class="feat">
-  <div><i>🎁</i><h4>100% Free</h4><p>Every app and every feature is free to use.</p></div>
-  <div><i>🌐</i><h4>Multiple Servers</h4><p>If one server is slow, switch to another in a tap.</p></div>
-  <div><i>📺</i><h4>Live TV</h4><p>Sports, news and movie channels, plus IPTV links, with search.</p></div>
-  <div><i>⬇️</i><h4>Downloads</h4><p>Save episodes and movies to watch later.</p></div>
-  <div><i>🎭</i><h4>Mood Picker</h4><p>Chill, Thrill, Laugh or Cry. Or hit Surprise me.</p></div>
-  <div><i>🎛️</i><h4>Smart Player</h4><p>Audio tracks, subtitles, speed, resize, Picture-in-Picture and Cast.</p></div>
-  <div><i>📱</i><h4>Every Screen</h4><p>Android, Android TV, Windows, Linux, macOS, Web and Telegram.</p></div>
-  <div><i>🔖</i><h4>Search &amp; Library</h4><p>Find anything fast and keep your list in one place.</p></div>
+  <div><i><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1.2"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></i><h4>100% Free</h4><p>Every app and every feature is free to use.</p></div>
+  <div><i><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M12 6.5h5M12 17.5h5"/></svg></i><h4>Multiple Servers</h4><p>If one server is slow, switch to another in a tap.</p></div>
+  <div><i><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="m8 3 4 4 4-4"/><circle cx="12" cy="13.5" r="1.6"/></svg></i><h4>Live TV</h4><p>Sports, news and movie channels, plus IPTV links, with search.</p></div>
+  <div><i><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></i><h4>Downloads</h4><p>Save episodes and movies to watch later.</p></div>
+  <div><i><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14.5s1.3 2.2 4 2.2 4-2.2 4-2.2M9 9.5h.01M15 9.5h.01"/></svg></i><h4>Mood Picker</h4><p>Chill, Thrill, Laugh or Cry. Or hit Surprise me.</p></div>
+  <div><i><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.6 5 3.4-5 3.4z"/></svg></i><h4>Smart Player</h4><p>Audio tracks, subtitles, speed, resize, Picture-in-Picture and Cast.</p></div>
+  <div><i><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="11" rx="2"/><path d="M5.5 20h7M9 16v4"/><rect x="18" y="9" width="4" height="9" rx="1.3"/></svg></i><h4>Every Screen</h4><p>Android, Android TV, Windows, Linux, macOS, Web and Telegram.</p></div>
+  <div><i><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.2L5 21V4a1 1 0 0 1 1-1z"/><path d="M9.5 8.5h5"/></svg></i><h4>Search &amp; Library</h4><p>Find anything fast and keep your list in one place.</p></div>
  </div>
 </section>
 
 <section class="sec rv"><div class="tgbox">
  <div><h3>CineHub Mini App on Telegram</h3><p>Watch right inside Telegram. No download, no install. Just tap and play.</p></div>
- <a class="btn" data-tg href="https://t.me/CineHub22bot" target="_blank" rel="noopener">Open Mini App</a>
+ <a class="btn" data-tg href="https://t.me/CineHub22bot" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M21.5 3.2 2.8 10.4c-.9.4-.9 1.1-.2 1.3l4.8 1.5 1.9 5.9c.2.6.4.7.8.7.4 0 .6-.2.9-.5l2.3-2.2 4.6 3.4c.8.5 1.5.2 1.7-.8l3-14.3c.3-1.2-.4-1.8-1.1-1.5zM9 13.6l8.3-5.2c.4-.2.7-.1.4.2l-6.8 6.2-.3 3.1z"/></svg>Open Mini App</a>
 </div></section>
 
 <section class="sec rv" id="reviews">
@@ -182,7 +230,12 @@ body.pr.noprint{}@media print{body.pr{display:none}}
  <div id="list" class="list"></div>
 </section>
 </main>
-<div class="sup"><div class="bub" id="bub"><div><b>Need help?</b><span>Chat with our support team</span></div><button id="bx" aria-label="Close">×</button></div>
+<section class="sec rv" id="faq">
+ <h2>Frequently asked questions</h2><p class="sub">Quick answers before you download.</p>
+ <div class="faq"><details><summary><span>Is CineHub really free?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Yes. Every app and every feature is free to use. There is no subscription and no payment.</p></details><details><summary><span>Which devices are supported?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Android phones, Android TV, Windows, Linux, macOS and the website, plus the Mini App inside Telegram. The page detects your device and recommends the best option.</p></details><details><summary><span>Is there an iPhone or iPad app?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Not yet. On iPhone and iPad, open the website in your browser. Some servers may not work in the website version.</p></details><details><summary><span>How do I install the Android app?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Tap Download on the Android tab, open the downloaded APK and install it. Your phone may ask you to allow installs from your browser or file manager the first time.</p></details><details><summary><span>Which file do I get for Linux?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>The Linux download picks the latest AppImage, deb or rpm package published in the release, depending on what is available.</p></details><details><summary><span>A video will not play or is slow. What can I do?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Switch to another server from the player. If one server is slow or down, another one usually works. The app also has audio track, subtitle and speed options.</p></details><details><summary><span>Can I watch without installing anything?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Yes. Use the website, or open the CineHub Mini App inside Telegram. Both need no install.</p></details><details><summary><span>How do I update the app?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Come back to this page and download again. The download button always points to the latest release.</p></details><details><summary><span>I found a problem or need help. Where do I ask?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>Tap the Telegram button at the bottom right to chat with the support team.</p></details></div>
+</section>
+
+<div class="sup"><div class="bub" id="bub"><div><b>Need help?</b><span>Chat with our support team</span></div><button id="bx" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <a class="tgfab" data-sup href="https://t.me/+-Bo6KSNJWf9iNjQ1" target="_blank" rel="noopener" aria-label="Telegram support chat"><svg viewBox="0 0 24 24"><path fill="#fff" d="M21.5 3.2 2.8 10.4c-.9.4-.9 1.1-.2 1.3l4.8 1.5 1.9 5.9c.2.6.4.7.8.7.4 0 .6-.2.9-.5l2.3-2.2 4.6 3.4c.8.5 1.5.2 1.7-.8l3-14.3c.3-1.2-.4-1.8-1.1-1.5zM9 13.6l8.3-5.2c.4-.2.7-.1.4.2l-6.8 6.2-.3 3.1z"/></svg></a></div>
 <footer>© <span id="yr"></span> CineHub · Developed by AHR</footer>
 
@@ -209,9 +262,9 @@ const I={android:ic('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M
 const P={
  android:{n:"Android",t:"CineHub for Android",d:"Fast, smooth streaming on your phone with downloads, Live TV and your library.",repo:"repoApp",m:a=>/\.apk$/i.test(a)&&!/tv/i.test(a),f:"p",s:["and-home","and-live"]},
  tv:{n:"Android TV",t:"CineHub for Android TV",d:"Built for the big screen. Navigate with your remote.",repo:"repoApp",m:a=>/tv.*\.apk$/i.test(a),f:"p",s:["and-home","and-live"]},
- windows:{n:"Windows",t:"CineHub for Windows",d:"A native desktop experience with a cinematic full-screen player.",repo:"repoDesk",m:a=>/\.(exe|msi)$/i.test(a),f:"b",s:["win-home"]},
- linux:{n:"Linux",t:"CineHub for Linux",d:"AppImage / deb packages for your distro.",repo:"repoDesk",m:a=>/\.(appimage|deb|rpm)$/i.test(a),f:"b",s:["win-home"]},
- macos:{n:"macOS",t:"CineHub for macOS",d:"Optimised desktop app for your Mac.",repo:"repoDesk",m:a=>/\.(dmg|pkg)$/i.test(a),f:"b",s:["win-home"]},
+ windows:{n:"Windows",t:"CineHub for Windows",d:"A native desktop experience with a cinematic full-screen player.",repo:"repoDesk",m:a=>/\.(exe|msi)$/i.test(a),f:"b",s:["win-home","web-player"]},
+ linux:{n:"Linux",t:"CineHub for Linux",d:"AppImage / deb packages for your distro.",repo:"repoDesk",m:a=>/\.(appimage|deb|rpm)$/i.test(a),f:"b",s:["win-home","web-player"]},
+ macos:{n:"macOS",t:"CineHub for macOS",d:"Optimised desktop app for your Mac.",repo:"repoDesk",m:a=>/\.(dmg|pkg)$/i.test(a),f:"b",s:["win-home","web-player"]},
  web:{n:"Website",t:"CineHub on the Web",d:"No install needed. Works in any modern browser, including iPhone and iPad.",web:1,f:"b",s:["web-home","web-player"]}
 };
 const order=["android","tv","windows","linux","macos","web"];
@@ -225,45 +278,61 @@ function detect(){const u=navigator.userAgent,mt=navigator.maxTouchPoints||0;
  return"web"}
 const det=detect(),rec=det==="ios"?"web":det,cache={};
 async function rel(k){const p=P[k];if(p.web)return{url:CFG.web,meta:"Opens in your browser"};return{url:"/dl/"+k,meta:"Latest version · secure download"}}
-const frame=(k,i)=>{const s=SH[i];return P[k].f==="p"?`<div class="pf"><img src="${s}" alt="CineHub app screenshot" loading="lazy"></div>`:`<div class="brow"><img src="${s}" alt="CineHub screenshot" loading="lazy"></div>`};
+const LBL={"and-home":"Home","and-live":"Live TV","web-home":"Home","web-player":"Player","win-home":"Home"};
+const src=i=>SH[i]||i;
+const frame=(k,i)=>{const u=src(i),a=`CineHub ${P[k].n} screenshot`;return P[k].f==="p"?`<div class="pf"><img src="${u}" alt="${a}" loading="lazy" draggable="false"></div>`:`<div class="brow"><img src="${u}" alt="${a}" loading="lazy" draggable="false"></div>`};
 let cur=null,timer=null;
 function tabs(){const t=$("tabs");
  t.innerHTML=order.map(k=>`<button class="tab${k===cur?" on":""}" role="tab" aria-selected="${k===cur}" data-k="${k}">${I[k]}${P[k].n}${k===rec?'<span class="rec">For you</span>':""}</button>`).join("");
  t.onclick=e=>{const b=e.target.closest(".tab");if(b&&b.dataset.k!==cur)show(b.dataset.k)}}
+let st=null;
+function slides(p){clearTimeout(st);const sh=$("show");if(!sh)return;
+ const fr=[...sh.querySelectorAll(".fr")],dt=[...sh.querySelectorAll(".dt")],cap=$("cap"),n=fr.length;let si=0;
+ const mark=()=>dt.forEach((d,j)=>{d.classList.remove("on");if(j===si){void d.offsetWidth;d.classList.add("on")}});
+ const set=i=>{si=(i%n+n)%n;fr.forEach((f,j)=>f.classList.toggle("on",j===si));mark();
+  cap.classList.add("sw");setTimeout(()=>{cap.textContent=LBL[p.s[si]]||"";cap.classList.remove("sw")},260)};
+ const run=()=>{clearTimeout(st);if(n>1)st=setTimeout(()=>{set(si+1);run()},4200)};
+ cap.textContent=LBL[p.s[0]]||"";mark();if(n<2)return;
+ dt.forEach((d,j)=>d.onclick=()=>{set(j);run()});
+ sh.onpointerenter=()=>{clearTimeout(st);sh.classList.add("hold")};
+ sh.onpointerleave=()=>{sh.classList.remove("hold");mark();run()};
+ let x0=null;sh.onpointerdown=e=>{x0=e.clientX};
+ sh.onpointerup=e=>{if(x0!==null&&Math.abs(e.clientX-x0)>40){set(si+(e.clientX<x0?1:-1));run()}x0=null};
+ run()}
 async function show(k){
  cur=k;tabs();clearInterval(timer);const p=P[k];
- const warn=k==="web"?`<div class="warn">⚠ Not every server works in the website version. For the best experience and all servers, use the app.</div>`:"";
+ const warn=k==="web"?`<div class="warn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.5 20h19zM12 10v4.5M12 17.5h.01"/></svg><span>Not every server works in the website version. For the best experience and all servers, use the app.</span></div>`:"";
  $("panel").innerHTML=`<div><h3>${p.t}</h3><p>${p.d}</p>${warn}<a class="btn" id="dl" href="#get" aria-disabled="true">Checking…</a><div class="meta"><small id="dm"></small></div></div>
- <div><div class="stage${p.f==="p"?" row":""}">${p.s.map((s,i)=>`<div class="fr${i&&p.f!=="p"?"":" on"}">${frame(k,s)}</div>`).join("")}</div>${p.f==="b"&&p.s.length>1?`<div class="dots">${p.s.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`:""}</div>`;
+ <div class="show" id="show"><div class="glow"></div><div class="stage">${p.s.map((x,i)=>`<div class="fr${i?"":" on"}">${frame(k,x)}</div>`).join("")}</div><div class="cap" id="cap"></div>${p.s.length>1?`<div class="dots">${p.s.map((_,i)=>`<button type="button" class="dt" aria-label="Screenshot ${i+1}"></button>`).join("")}</div>`:""}</div>`;
+ slides(p);
  const r=await rel(k);if(cur!==k)return;
  const dl=$("dl");dl.href=r.url;dl.removeAttribute("aria-disabled");dl.innerHTML=(p.web?EX+"Open website":DL+"Download for "+p.n);
  dl.rel="noopener";if(p.web)dl.target="_blank";
  $("dm").textContent=r.meta;
- if(p.f==="b"&&p.s.length>1){let i=0;const fr=[...document.querySelectorAll(".fr")],dt=[...document.querySelectorAll(".dots i")];
-  timer=setInterval(()=>{fr[i].classList.remove("on");dt[i].classList.remove("on");i=(i+1)%fr.length;fr[i].classList.add("on");dt[i].classList.add("on")},3500)}
  loadRev()}
 async function hero(){
  const k=rec,r=await rel(k),p=P[k];
  $("det").textContent=det==="ios"?"iPhone / iPad detected — use the website":"Detected: "+p.n;$("det").classList.add("ok");
  $("mainBtn").innerHTML=(p.web?EX+"Open website":DL+"Download for "+p.n);$("mainBtn").href=r.url;if(p.web)$("mainBtn").target="_blank";
  $("mainMeta").textContent=det==="ios"?"The native app is not available for iOS yet. Some servers may not work on the website.":r.meta;
- if(!p.web){$("altBtn").textContent="Use website";$("altBtn").href=CFG.web;$("altBtn").target="_blank";$("altBtn").rel="noopener"}}
+ if(!p.web){$("altBtn").innerHTML=EX+"Use website";$("altBtn").href=CFG.web;$("altBtn").target="_blank";$("altBtn").rel="noopener"}}
 /* reviews */
-let rate=0;const stars=n=>"★".repeat(n)+"☆".repeat(5-n);
-const pick=$("pick");pick.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-label="${i} star" data-v="${i}">★</button>`).join("");
+let rate=0;const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4 6.3 20.4l1.1-6.4L2.8 9.5l6.4-.9z"/></svg>';
+const stars=n=>[1,2,3,4,5].map(i=>`<i class="${i<=n?"f":""}">${STAR}</i>`).join("");
+const pick=$("pick");pick.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-label="${i} star" data-v="${i}">${STAR}</button>`).join("");
 pick.onclick=e=>{const b=e.target.closest("button");if(!b)return;rate=+b.dataset.v;[...pick.children].forEach((x,i)=>x.classList.toggle("on",i<rate))};
 async function loadRev(){
  $("revSub").textContent="Reviews for "+P[cur].n;
  try{const r=await fetch("/api/reviews?app="+cur);if(!r.ok)throw 0;const d=await r.json();
   $("form").hidden=false;
-  $("avg").textContent=d.count?d.avg.toFixed(1):"–";$("avgStars").textContent=stars(Math.round(d.avg||0));$("cnt").textContent=d.count+" review"+(d.count===1?"":"s");
+  $("avg").textContent=d.count?d.avg.toFixed(1):"–";$("avgStars").innerHTML=stars(Math.round(d.avg||0));$("cnt").textContent=d.count+" review"+(d.count===1?"":"s");
   const l=$("list");l.textContent="";
   d.items.forEach(x=>{const e=document.createElement("div");e.className="it";
    const a=document.createElement("div");a.className="av";a.textContent=(x.name||"A")[0].toUpperCase();
    const b=document.createElement("div"),h=document.createElement("div"),n=document.createElement("b"),s=document.createElement("span"),c=document.createElement("p"),st=document.createElement("div");
-   n.textContent=x.name||"Anonymous";s.textContent=new Date(x.created*1000).toLocaleDateString();st.className="stars";st.textContent=stars(x.rating);c.textContent=x.comment||"";
+   n.textContent=x.name||"Anonymous";s.textContent=new Date(x.created*1000).toLocaleDateString();st.className="stars";st.innerHTML=stars(x.rating);c.textContent=x.comment||"";
    h.append(n,s);b.append(h,st,c);e.append(a,b);l.append(e)});
- }catch(e){$("avg").textContent="–";$("avgStars").textContent=stars(0);$("cnt").textContent="No reviews yet. Be the first!"}}
+ }catch(e){$("avg").textContent="–";$("avgStars").innerHTML=stars(0);$("cnt").textContent="No reviews yet. Be the first!"}}
 $("form").onsubmit=async e=>{e.preventDefault();const m=$("msg");
  if(!rate){m.textContent="Please pick a star rating";return}
  m.textContent="Sending…";
@@ -272,7 +341,11 @@ $("form").onsubmit=async e=>{e.preventDefault();const m=$("msg");
   if(r.ok){$("cm").value="";rate=0;[...pick.children].forEach(x=>x.classList.remove("on"));loadRev()}
  }catch(x){m.textContent="Network error"}};
 /* misc */
-$("h1").src=SH["win-home"];$("h2").src=SH["and-home"];$("yr").textContent=new Date().getFullYear();
+{const cyc=(el,a,d)=>{let i=0;el.src=src(a[0]);if(a.length<2)return;el.style.transition="opacity .7s,transform .9s,filter .7s";
+  setTimeout(()=>setInterval(()=>{el.style.opacity=0;el.style.filter="blur(6px)";el.style.transform="scale(1.05)";
+   setTimeout(()=>{i=(i+1)%a.length;const im=new Image();im.src=src(a[i]);(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>{el.src=im.src;el.style.opacity=1;el.style.filter="";el.style.transform=""})},720)},5200),d)};
+ cyc($("h1"),["win-home","web-player"],0);cyc($("h2"),["and-home","and-live"],2600)}
+$("yr").textContent=new Date().getFullYear();
 if(PROT){document.addEventListener("contextmenu",e=>e.preventDefault());document.addEventListener("dragstart",e=>e.preventDefault());
  document.addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(e.key==="F12"||(e.ctrlKey&&["u","s","p"].includes(k))||(e.ctrlKey&&e.shiftKey&&["i","j","c"].includes(k)))e.preventDefault()})}
 const nav=$("nav");addEventListener("scroll",()=>nav.classList.toggle("s",scrollY>30),{passive:true});
